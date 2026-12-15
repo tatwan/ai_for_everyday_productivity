@@ -1,0 +1,41 @@
+response_id,channel,score,comment,theme
+S01,App,2,Where do I go from here?,Unclear next step
+S01,App,2,Where do I go from here?,Unclear next step
+S02,app,4,I knew exactly who to call.,Clear next step
+S03,Web,2,Should I wait for a message or rebook myself?,Unclear next step
+S04,APP,1,My bag arrived damaged.,Other
+S05,App,4,The staff were kind.,Other
+S06,App,5,The meal was excellent.,Other
+S07,App,2,The text said my flight was cancelled but not what happens now.,Unclear next step
+S08,App,2,Do I wait for a new booking or rebook in the app?,Unclear next step
+S09,App,1,"The link showed my old flight, so I did not know if I had a seat.",Unclear next step
+S10,App,3,I was not sure whether to go to the airport.,Unclear next step
+S11,App,2,Nothing told me if I needed to call.,Unclear next step
+S12,App,2,Which flight am I on now?,Unclear next step
+S13,App,5,The message gave me my new flight and gate.,Clear next step
+S14,App,5,I accepted the new flight in two taps.,Clear next step
+S15,App,4,Clear steps. I knew what to do.,Clear next step
+S16,App,4,The app showed my replacement flight straight away.,Clear next step
+S17,App,4,I only had to accept the new time.,Clear next step
+S18,App,5,Easy to follow.,Clear next step
+S19,App,4,The message said when to check in again.,Clear next step
+S20,App,5,I rebooked myself without calling.,Clear next step
+S21,App,2,The hotel shuttle was late.,Other
+S22,App,2,My meal voucher did not work at the cafe.,Other
+S23,App,3,The lounge was very crowded.,Other
+S24,App,5,Check-in staff were helpful.,Other
+S25,App,2,The app was slow to load.,Other
+S26,App,2,My bag took an hour to arrive.,Other
+S27,App,4,The new flight left on time.,Other
+S28,App,3,Too many notifications.,Other
+S29,App,3,The gate changed twice.,Other
+S30,Web,1,The page said cancelled and nothing else. What now?,Unclear next step
+S31,Web,2,I could not tell if my new flight was confirmed.,Unclear next step
+S32,Web,2,Should I call or wait for an email?,Unclear next step
+S33,Web,5,The email listed my new flight clearly.,Clear next step
+S34,Web,4,I accepted the new flight on the website.,Clear next step
+S35,Web,3,The refund form was long.,Other
+S36,Web,2,The website timed out during payment.,Other
+S37,Phone,3,"The agent was kind, but after the call I still did not know what to do.",Unclear next step
+S38,Phone,5,The agent gave me my new flight and told me what to do at the airport.,Clear next step
+S39,Web,,,

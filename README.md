@@ -26,4 +26,4 @@ Open the event link your instructor gives you, type the event code and press Sub
 
 Each lab is one README. It opens with **The lesson**, the idea the lab is about, then numbered steps. Every step says what you should see when it worked; PartyRock's replies change from run to run, so compare the kind of result, not the exact words. Each lab ends with a section where you compare your answer with ours, a short challenge and a list of resources.
 
-Work through each lab on your own: that is how the steps stick. In a breakout room you can share screens, compare results and help each other when someone is stuck.
+Work through each lab on your own: that is how the steps stick. In a breakout room you can share screens, compare results and help each other when someone is stuck. Lab 4 is the one exception: your breakout room works through it together as a group discussion.

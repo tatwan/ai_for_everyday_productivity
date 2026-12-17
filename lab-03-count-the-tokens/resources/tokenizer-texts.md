@@ -1,6 +1,6 @@
 # Texts to paste into the tokenizer
 
-Copy one block at a time. Copy only the text inside the grey box, with no blank line before or after it.
+The same texts are in the lab's README. Copy one grey box at a time, and only the text inside it, with no blank line before or after it.
 
 ## 1. The passenger's complaint
 
@@ -8,10 +8,20 @@ Copy one block at a time. Copy only the text inside the grey box, with no blank 
 I called twice because the rebooking link still showed my cancelled flight.
 ```
 
-## 2. Policy rule R1
+## 2. One word, three ways
+
+Paste each line on its own. The first two start with a space: keep it.
 
 ```text
-For a cancelled connection on the same booking, offer rebooking on the next available flight.
+ rebooking
+```
+
+```text
+ Rebooking
+```
+
+```text
+rebooking
 ```
 
 ## 3. Three requests that ask the same question
@@ -28,37 +38,78 @@ What does this airline offer after a cancelled connection?
 What does this airline offer after a cancelled connection? Follow rebooking-policy.docx.
 ```
 
-**Request C**, the question and the text of rule R1:
+**Request C**, the question and the text of the policy rule:
 
 ```text
 What does this airline offer after a cancelled connection? For a cancelled connection on the same booking, offer rebooking on the next available flight.
 ```
 
-## 4. A follow-up request
+## 4. Names and identifiers
 
 ```text
-Make it shorter for the staff channel. Keep every owner exactly as the notes give it, and write Unconfirmed where the notes name no owner. Keep the condition from R1, and end with the open question for the meeting chair to answer today.
-```
-
-## 5. One word, three ways
-
-Paste each line on its own.
-
-```text
- rebooking
+John Smith, Sarah Wilson, and James Brown enrolled in the university.
 ```
 
 ```text
- Rebooking
+Abdurrahman Al-Khatib, Aleksandr Shcherbakov, and Nguyễn Thị Phương enrolled in the university.
 ```
 
 ```text
-rebooking
+Student Nguyễn Thị Phương (ID: STU-2026-VN-00847) submitted assignment A7F92B3C-4D81-4E23-9F62-8B71C0D5E493.
 ```
 
-The first two start with a space. Keep it: in a sentence, a word normally has a space in front of it.
+## 5. Code
 
-## 6. The complaint in two other languages
+Python:
+
+```text
+qualified = []
+
+for student in students:
+    if student["gpa"] >= 3.5:
+        qualified.append(student)
+
+qualified.sort(key=lambda s: s["gpa"], reverse=True)
+```
+
+The same rule laid out two ways:
+
+```text
+if (score >= 90) {
+    grade = "A";
+} else if (score >= 80) {
+    grade = "B";
+} else {
+    grade = "C";
+}
+```
+
+```text
+if(score>=90){grade="A";}else if(score>=80){grade="B";}else{grade="C";}
+```
+
+## 6. One table as JSON and as CSV
+
+```text
+[
+  {"id": 101, "name": "Adam Smith", "age": 21, "major": "Data Science", "gpa": 3.85},
+  {"id": 102, "name": "Sarah Wilson", "age": 22, "major": "Computer Science", "gpa": 3.72},
+  {"id": 103, "name": "Daniel Brown", "age": 20, "major": "Engineering", "gpa": 3.45},
+  {"id": 104, "name": "Emma Davis", "age": 23, "major": "Mathematics", "gpa": 3.91},
+  {"id": 105, "name": "James Miller", "age": 21, "major": "Statistics", "gpa": 3.67}
+]
+```
+
+```text
+id,name,age,major,gpa
+101,Adam Smith,21,Data Science,3.85
+102,Sarah Wilson,22,Computer Science,3.72
+103,Daniel Brown,20,Engineering,3.45
+104,Emma Davis,23,Mathematics,3.91
+105,James Miller,21,Statistics,3.67
+```
+
+## 7. The complaint in two other languages
 
 **French**
 
@@ -72,6 +123,6 @@ J'ai appelé deux fois parce que le lien de modification de réservation afficha
 اتصلت مرتين لأن رابط إعادة الحجز كان لا يزال يعرض رحلتي الملغاة.
 ```
 
-## 7. The whole meeting notes file
+## 8. The whole meeting notes file
 
 Open `F2 Disruption review notes.md` in this folder, select all of its text and paste it.

@@ -7,11 +7,11 @@ These labs are for people in airline roles who do not code: project managers, Sc
 | Lab | What you do | Tool |
 |---|---|---|
 | [01](lab-01-partyrock-tour/) | How to open a PartyRock Flow and read the prompts inside it | PartyRock, Temperature Check |
-| [02](lab-02-how-an-agent-decides/) | How to read an agent's turns as plan, ask, act and report | PartyRock, Writing Challenges (Whiskers) |
+| [02](lab-02-how-an-agent-decides/) | How to review an AI agent's actions before you trust its work | PartyRock, Writing Challenges (Whiskers) |
 | [03](lab-03-count-the-tokens/) | How to count what a request sends to the model | Tiktokenizer |
-| [04](lab-04-safe-to-share/) | How to decide what is safe to put in a request | A browser or text editor; optional PartyRock step |
-| [05](lab-05-first-flow/) | How to write a request that keeps the notes' words, and repair a weak draft | PartyRock, Prompting Techniques |
-| [06](lab-06-chain-and-check/) | How to chain requests with a check step and test the chain on a second note | PartyRock, the Lab 5 canvas |
+| [04](lab-04-safe-to-share/) | How to decide what is safe to put in a request | A browser or text editor, then PartyRock, Temperature Check |
+| [05](lab-05-first-flow/) | How to turn meeting notes into a reliable first draft | PartyRock, Prompting Techniques |
+| [06](lab-06-chain-and-check/) | How to chain requests with a check step and test the chain on a second note | PartyRock, Anatomy of a Prompt |
 | [07](lab-07-manual-knowledge-base/) | How to check an answer from a few passages against the whole policy | PartyRock, Innovation in the Insurance Sector |
 | [08](lab-08-compare-sources/) | How to compare two sources by theme with a quote in every cell | PartyRock, Primary Source Analyzer |
 | [09](lab-09-ask-the-agent/) | How to check a figure from PartyRock's Agent against the rows | PartyRock Agent, Holiday Satisfaction Deep Dive; a spreadsheet |
@@ -24,5 +24,6 @@ Open the event link your instructor gives you, type the event code and press Sub
 
 ## How to read a lab
 
-Each lab is one README with numbered steps. Every step says what you should see when it worked. Each lab ends with a
-short challenge and a list of resources.
+Each lab is one README. It opens with **The lesson**, the idea the lab is about, then numbered steps. Every step says what you should see when it worked; PartyRock's replies change from run to run, so compare the kind of result, not the exact words. Each lab ends with a section where you compare your answer with ours, a short challenge and a list of resources.
+
+Work through each lab on your own: that is how the steps stick. In a breakout room you can share screens, compare results and help each other when someone is stuck.

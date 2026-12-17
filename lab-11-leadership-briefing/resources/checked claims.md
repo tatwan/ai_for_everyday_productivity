@@ -11,7 +11,7 @@ Each claim was checked against its source. Keep the evidence and the limit with 
 - Limit: The data do not show why calls rose. Two months support a comparison, not a trend.
 
 **C-3** Twelve of 38 usable survey comments describe an unclear next step: app 7 of 28, web 4 of 8, phone 1 of 2.
-- Evidence: F5, each response counted once; the theme column labelled with the team's rule. Dissent: S02, "I knew exactly who to call."
+- Evidence: F5, each response counted once; the theme column labelled with the team's rule. A comment that does not fit: S02, "I knew exactly who to call."
 - Limit: These are counts of comments from people who wrote one, not of passengers. Phone's share rests on two comments.
 
 **C-4** January disruption costs were EUR 12,000 against a budget of EUR 10,000: EUR 2,000 over, 20% of the budget.

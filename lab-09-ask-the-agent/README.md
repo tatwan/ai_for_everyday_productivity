@@ -2,25 +2,62 @@
 
 ## Goal
 
-You ask PartyRock's Agent counting questions, ask it for the SQL query behind each answer, and then count the same figure yourself from the rows in a spreadsheet. The Agent answers in a sentence and a table and shows no query until you ask. When we asked, it corrected a figure it had stated as fact. In the survey file, a filter that looks right counts one response twice.
+A manager asks how many app users were unsure what to do after receiving the rebooking message.
 
-## What you will learn
+You have a survey file and an AI assistant that can analyse it. Before answering the manager, you need to establish what one row represents and whether the file contains enough information to count individual users. You will ask PartyRock's Agent counting questions, look at how it says it worked each one out, and then settle the figure yourself from the rows in a spreadsheet.
 
-- What PartyRock's **Agent** does with a question: it writes a query, runs it on the file, and explains the result
-- How to ask for the query, and read the two lines that decide a count
-- The difference between **raw rows**, **distinct responses** and **usable comments**
-- What a **denominator** is, and why "12 of 38" needs its 38
-- How to settle a figure from the rows in Excel or Google Sheets
+## The lesson: how to check what an AI assistant counted
+
+When you ask a data agent "how many?", it does not count by reading. It writes a query, a short program in **SQL**, the language for asking questions of a table, runs it on the file, and then describes the result in a sentence. The sentence sounds the same whether the query counted the right thing or not. So the figure is right only if the query counted the right thing, and the query is hidden until you ask for it.
+
+Start with what one row is. Look at this small table:
+
+| response_id | channel |
+|---|---|
+| S01 | App |
+| S01 | App |
+| S02 | App |
+
+How many rows do you see? How many different responses? Answer before you read on.
+
+Three rows, two responses: S01 appears twice. A query counts these two things with different expressions:
+
+| SQL expression | What it counts | Result for the table above |
+|---|---|---:|
+| `COUNT(*)` | Every row | 3 |
+| `COUNT(DISTINCT response_id)` | Each response ID once | 2 |
+
+And neither one counts **people**. A response ID identifies a response, not the person who wrote it. Unless the file has a passenger or customer ID, it cannot tell you how many different people answered.
+
+Most counting mistakes come from two lines of the query:
+
+- **What is counted.** `COUNT(*)` counts rows; `COUNT(DISTINCT response_id)` counts each response once, however many rows carry it.
+- **Which rows are kept.** The `WHERE` line filters the rows. A filter that looks right can still let a repeated row or an empty comment through.
+
+A count tells you how many times something occurred. A share tells you how common it was within a group. To calculate the share, you also need the total number of relevant observations, called the **denominator**. "12 comments" means little alone; "12 of 38 usable comments" tells the reader how big the problem is. The question decides the denominator: for "how many comments say X", it is the comments that say anything at all.
+
+You can ask the agent to show its query, and you should: it tells you how the AI assistant says it calculated the figure. But an AI assistant can display a query; that does not establish that the displayed query is exactly the one it ran. The reliable check is the one you can do yourself: open the rows, filter them, and read the IDs as well as the total. If the two disagree, investigate before you use the number.
+
+## What you will do
+
+- Ask the Agent counting questions and ask for the SQL behind each answer
+- Read the COUNT and WHERE lines of a query
+- Ask the Agent about the class survey file, if you can upload it
+- Settle the same figure yourself in a spreadsheet, and give it with its denominator
 
 ## Before you start
 
-You need the event open, and Excel or Google Sheets. File in [`resources/`](resources/): `F5 Customer survey.csv`, the airline's survey: one row per response, with the columns `response_id`, `channel`, `score`, `comment` and `theme`. The theme was set by the team with the rule from Lab 8.
+You need the event open, and Excel or Google Sheets. File in [`resources/`](resources/): `F5 Customer survey.csv`, the airline's survey. Each row records a survey response; the same response may appear more than once, so check the response IDs before counting. The columns are `response_id`, `channel`, `score`, `comment` and `theme`. The theme was set by the team with the rule from Lab 8.
 
-**Terms first.**
+Your Agent's replies will not match ours word for word, and it may give other figures alongside the ones you asked for. The steps tell you what to look for in any reply: the figure, and the query behind it.
 
-- In this challenge, **Whiskers is the Agent**: the same PartyRock assistant, now able to query the files. Its replies appear as Whiskers.
-- **SQL** is a language for asking questions of a table. You do not write it in this lab; you read the query the Agent ran.
-- `COUNT(*)` counts rows. `COUNT(DISTINCT response_id)` counts each response ID once, however many rows carry it.
+Everyone can do Parts A and C. Part B needs a file upload, which may not work on every device; the steps say what to do if it does not.
+
+**Terms.**
+
+- In this challenge, **Whiskers is the Agent**: the same PartyRock AI assistant, now able to query the files. Its replies appear as Whiskers.
+- **SQL** is a language for asking questions of a table. You do not write it in this lab; you read the query the Agent says it ran.
+- `WHERE` is the line of a query that keeps some rows and drops the rest, for example `WHERE channel = 'App'`.
 - A **join** matches the rows of two tables that share a value, here `booking_id`.
 - **Raw rows** are every line of the file. **Distinct responses** count each ID once. **Usable comments** are distinct responses whose comment is not empty.
 
@@ -52,19 +89,32 @@ Show me the exact SQL query you ran for each of those two numbers.
 
 *What you should see:* when we ran it, two queries. The first was `SELECT COUNT(*) AS "total_survey_responses" FROM "holiday_survey_summer2025_csv"`: it counts every row. The second used `COUNT(DISTINCT b.customer_id)` after joining the survey to the bookings on `booking_id`: it counts each customer once. Whiskers pointed out the kind of join it used and offered to check for rows that did not match.
 
-*Reflection:* the two lines to read in any counting query are the **COUNT** line (rows, or distinct IDs?) and the **WHERE** line, if there is one (which rows are kept?). "560 responses" is a count of rows. "216 customers" is a count of distinct IDs.
+*Reflection:* the two lines to read in any counting query are the **COUNT** line (rows, or distinct IDs?) and the **WHERE** line, if there is one (which rows are kept?). "560 responses" is a count of rows. "216 customers" is a count of distinct IDs. Reading the query tells you how the AI assistant says it got the figure; Part C shows how to check the figure itself.
 
 ![A query printed on request](resources/32-agent-sql-printed.png)
 
-**Step 4. Ask for the query behind the third figure.**
+**Step 4. Check a figure that came without a query.**
+
+Ask Whiskers how many different booking IDs appear in the survey, and ask it to show the query it used:
 
 ```text
-You said the survey table has 510 unique booking_ids. Count the distinct booking_id values in the survey table with a query, and show me the query.
+Count the distinct booking_id values in the survey table with a query, and show me the query.
 ```
 
-*What you should see:* when we ran it, a table with **560** and the query `SELECT COUNT(DISTINCT booking_id) ...`. Whiskers wrote that every survey row has a unique booking_id, that 510 was "an approximation" from the file summary, and "I shouldn't have repeated it as fact."
+Compare that number with the total number of survey rows from Step 2. Does every row have a different booking ID?
 
-*Reflection:* the 510 had no query behind it. Asking for the query replaced an approximation with a count. Before a figure goes into a report, ask which query produced it.
+If an earlier reply gave a figure with no query behind it (ours did: 510), say so in the same message, for example: `You said the survey table has 510 unique booking_ids.` If your first answers already came with their queries, compare the queries and write down how you verified each figure.
+
+*What you should see:* a result table and the query. When we ran this prompt in a new conversation, the table showed **560** under `distinct_booking_ids`, with the query:
+
+```sql
+SELECT COUNT(DISTINCT booking_id) AS distinct_booking_ids
+FROM holiday_survey_summer2025_csv
+```
+
+Whiskers wrote that this was 560 distinct values "out of 560 total rows", and that the file summary had shown "approx unique: 510" because the summary estimates; it does not count exactly. In an earlier run, Whiskers had first reported 510 as fact; when we asked for the calculation, it gave 560 and wrote "I shouldn't have repeated it as fact."
+
+*Reflection:* the 510 had no query behind it. Asking for a calculation replaced an approximation with a count. Before a figure goes into a report, ask how it was produced, and check it against the rows when you can.
 
 ## Part B: Ask the Agent About F5
 
@@ -73,7 +123,7 @@ You said the survey table has 510 unique booking_ids. Count the distinct booking
 The Agent answers from files it holds as tables. Pasting the rows into the chat does not work: when we tried, Whiskers replied that the data was "only in our conversation as text, not uploaded as a file" and asked for a CSV upload.
 
 - **If you can upload files:** press **+** beside the box and choose `F5 Customer survey.csv`. Then begin your question with "Use only F5", so Whiskers does not answer from the holiday files.
-- **If you cannot:** in class, your instructor may run these questions on F5 and share the screen. Working alone, skip to Part C: you settle the figure the Agent would have to give, and Step 6 tells you what to look for in its query.
+- **If you cannot:** if someone in your breakout room can upload the file, watch them run Step 6 on their screen. Otherwise, read Step 6 and go to Part C: you settle the figure the Agent would have to give, and Step 6 tells you what to look for in its query.
 
 **Step 6. Ask the three questions.**
 
@@ -107,17 +157,29 @@ Turn on the filter (Excel: **Data** → **Filter**; Google Sheets: **Data** → 
 
 **Step 9. Read the IDs, not only the total.**
 
-S01 is there twice. Remove the repeat and the count is **7** responses.
+Leave the original file unchanged. Read the eight visible response IDs and write each different ID once in your notes.
+
+Your list should contain S01, S07, S08, S09, S10, S11 and S12: eight visible rows, but seven different responses, because S01 appears twice.
 
 *Reflection:* the filter and a `COUNT(*)` query agree on 8, and both are wrong for the question "how many app comments". Two tools that agree can make the same mistake. Read the IDs.
 
 **Step 10. Find the denominator.**
 
-Clear the channel filter and keep **Unclear next step**. Count the distinct IDs across all channels.
+First, count the comments describing an unclear next step. Clear the channel filter and keep **Unclear next step**. Read the IDs and write each different one once.
 
-*What you should see:* 12 responses: 7 app, 4 web and 1 phone. A share needs a base: **12 of 38 usable comments**, about 32%. Dividing by 40 would count S01 twice and S39, which has no comment.
+*What you should see:* 13 rows and 12 different responses: 7 app, 4 web and 1 phone.
+
+Next, count all usable comments. Clear the **theme** filter too. In the `comment` column's filter, untick **(Blanks)** (Google Sheets: **Filter by values**, untick the empty entry). Count the rows that remain, then subtract the repeat.
+
+*What you should see:* 39 rows with a comment. S01 is still there twice, so **38** different responses have a comment: the usable comments.
+
+A share needs a base: **12 of 38 usable comments**, about 32%. Dividing by 40 would count S01 twice and S39, which has no comment.
 
 *Reflection:* the **denominator** is the number you divide by, and the question decides it. For "how many comments say X", it is the 38 usable comments. Write the base beside every share, as n: 12 of 38 (n = 38).
+
+To check the app denominator yourself, keep the non-empty comments and filter the channel to App, including app and APP. You should see 29 rows. Count S01 once, leaving 28 usable app responses.
+
+**Your answer to the manager.** We found seven distinct app responses describing an unclear next step, out of 28 usable app comments. The file contains response IDs, not passenger IDs, so we cannot establish how many different passengers submitted those comments.
 
 ## Compare your answer
 
@@ -126,22 +188,31 @@ Clear the channel filter and keep **Unclear next step**. Count the distinct IDs 
 | The holiday data | 560 rows from `COUNT(*)`; 216 customers from `COUNT(DISTINCT ...)`; the 510 corrected to 560 once a query ran |
 | The Agent on F5 | A figure, the query behind it, and whether a repeated ID counted twice |
 | Filter in the spreadsheet | 8 rows, with S01 twice |
-| The settled figure | 7 app responses with an unclear next step |
+| The settled figure | 7 distinct app responses with an unclear next step, out of 28 usable app comments; not a count of people |
 | The share | 12 of 38 usable comments, about 32% |
 
-**Post in the class chat:** the Agent's figure for F5, the SQL it printed, and your count from the rows. Working alone, write the three in your notes.
-
-## What you can do now
-
-- Ask an Agent for the query behind a figure, and read its COUNT and WHERE lines
-- Tell a count of rows from a count of distinct IDs
-- Settle a figure from the rows, reading the IDs as well as the total
-- Give a share with its denominator
+Before you move on, write three things in your notes: the Agent's figure for F5 (if you ran Part B), the SQL it printed, and your count from the rows.
 
 ## Challenge
 
 1. In the spreadsheet, compute the share of unclear comments for each channel: app 7 of 28, web 4 of 8, phone 1 of 2. Which channel has the most unclear comments, and which has the highest share? Expect the app to lead on count (7) and come last on share (25%); web and phone tie at 50%, and phone's share rests on two comments.
 2. If you uploaded F5, ask the Agent: "Give me two chart options for these counts and say what each could make a reader believe." Check its chart's numbers against the counts you settled in Part C.
+
+## What you can apply at work
+
+Before you include an AI-generated figure in a report:
+
+```text
+[ ] What does one row represent? (a response, a customer, a booking)
+[ ] Which rows were included, and which were filtered out?
+[ ] Was anything counted twice?
+[ ] What is the denominator, and does it match the question?
+[ ] Did I reproduce the figure from the rows, or only read how the AI assistant says it got it?
+```
+
+## Finish the lab
+
+You do not need to press **Submit** in the Agent challenge. Lab 10 has its own workbook, which already holds the figures you settled here, so you do not need to keep this spreadsheet open. Press the **Event** icon in PartyRock's left panel to go back to the list of challenges.
 
 ## Resources
 

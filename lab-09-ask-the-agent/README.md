@@ -49,6 +49,16 @@ You can ask the agent to show its query, and you should: it tells you how the AI
 
 You need the event open, and Excel or Google Sheets. File in [`resources/`](resources/): `F5 Customer survey.csv`, the airline's survey. Each row records a survey response; the same response may appear more than once, so check the response IDs before counting. The columns are `response_id`, `channel`, `score`, `comment` and `theme`. The theme was set by the team with the rule from Lab 8.
 
+**If you did not do Lab 8:** the `theme` column puts each comment under one label, set by a written rule:
+
+| Theme | When |
+|---|---|
+| Unclear next step | The comment asks, or doubts, what to do |
+| Clear next step | The comment states confidence about what to do |
+| Other | Anything else |
+
+The rule reads what a comment means, not which words it uses. "What do I do next?" is Unclear next step; "I knew what to do next" is Clear next step, although both contain the word "next". In this lab you count with the `theme` column as it stands. Remember that a person or an AI applied the rule to every row: if a count looks odd, read a few of the comments behind it.
+
 Your Agent's replies will not match ours word for word, and it may give other figures alongside the ones you asked for. The steps tell you what to look for in any reply: the figure, and the query behind it.
 
 Everyone can do Parts A and C. Part B needs a file upload, which may not work on every device; the steps say what to do if it does not.

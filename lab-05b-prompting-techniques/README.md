@@ -2,9 +2,9 @@
 
 ## Goal
 
-On Day 1 you met a set of prompting techniques: context and role, zero-shot and few-shot, a permitted answer, chain of thought, delimiters, self-check and prompt chaining. On a slide each one looks obvious. At your desk, with a real email, expense or report in front of you, the question is different: which one does this task need, and how would you know it worked?
+On Day 1 you met a set of prompting techniques: context and role, zero-shot and few-shot, a permitted answer, chain of thought, delimiters, self-check and prompt chaining. This lab adds one more: self-refine, where one prompt drafts, audits and revises its own answer. On a slide each one looks obvious. At your desk, with a real email, expense or report in front of you, the question is different: which one does this task need, and how would you know it worked?
 
-In this lab you put the same task to the model twice, once without the technique and once with it, and compare the two results side by side. The examples are everyday ones, not the airline case. At the end you use the same canvas on a task from your own work.
+In most rounds you put the same task to the model twice, once without the technique and once with it, and compare the two results side by side. In the others, one prompt shows the technique on its own. The examples are everyday ones, not the airline case. At the end you use the same canvas on a task from your own work.
 
 ## The lesson: a technique closes one gap in the request
 
@@ -19,13 +19,14 @@ The model writes from what it receives. Anything the request does not say, the m
 | **Delimiters** | Where your instructions end and the content begins | Lines, quotes or tags around the content, and a name for it |
 | **Self-check** | Sentences the source does not support | "Check each sentence against the source and quote it" |
 | **Prompt chaining** | One prompt doing too many jobs at once | Split the task into steps; each step reads the last one's result |
+| **Self-refine** | A first draft nobody checked | "Write a draft, audit it against this checklist, then rewrite it to fix every Fail" |
 
 A technique is not a magic phrase. If the task has no gap of that kind, the technique adds little. You will see one case of this in Part D. The skill is to spot the gap first and then pick the technique that closes it.
 
 Every round in this lab follows the same four moves, and they are the habit to take back to work:
 
-1. **Predict.** Before you press Play, guess how the two results will differ.
-2. **Run.** Press Play and wait for both results.
+1. **Predict.** Before you press Play, guess what the result will be, or how the two results will differ.
+2. **Run.** Press Play and wait for the results.
 3. **Compare.** Read both against what you actually wanted, then read ours.
 4. **Decide.** Was the technique worth adding for this task?
 
@@ -33,8 +34,9 @@ Every round in this lab follows the same four moves, and they are the habit to t
 
 - Run a ready-made Flow that compares a request with little context against one with rich context, and read what the short request made up
 - Ask PartyRock's **Evaluate Prompt** to grade a prompt, and decide whether to believe the grade
-- Build two AI Outputs, **Prompt A** and **Prompt B**, and use them to compare a request without a technique against the same request with it, for five techniques
+- Build two AI Outputs, **Prompt A** and **Prompt B**, and use them to try five techniques, most of them as a without-and-with pair
 - Chain the two prompts so that Prompt B works from Prompt A's result, and watch what travels down the chain
+- Ask one prompt to draft, audit its own draft and revise it, and check the checker
 - Write a one-line prompt and an improved prompt for a task from your own work, and keep the better one as a template
 
 ## Before you start
@@ -45,7 +47,7 @@ This lab uses the **Context is King** challenge. No other lab builds in it, so y
 
 You will paste prompts into an AI Output's **Prompt** box. Each new AI Output arrives with a default prompt ("Write a haiku based on this content: ..."). Click in the box, select all of it (Ctrl+A, or Cmd+A on a Mac), delete it, then paste.
 
-**Core and extra.** Parts A to G are the core of the lab, apart from the extras below. The **Try it yourself** boxes, Step 10 and the Challenge are extras for when you finish early, or for later this week in any assistant you use.
+**Core and extra.** Parts A to H are the core of the lab, apart from the extras below. The **Try it yourself** boxes, Step 10 and the Challenge are extras for when you finish early, or for later this week in any assistant you use.
 
 ⚠️ Do not press **Submit** in this lab. Submit locks the canvas: after it you cannot edit widgets or add new ones, and your instructor may need this canvas again as a backup later in the day.
 
@@ -112,7 +114,7 @@ You are still in edit mode. Press **+** (**Add widget or variable**) → **Widge
 3. Switch to **Prompt B** with the drop-down at the top of the panel, and do the same with the Prompt B text.
 4. Close the panel with the × and press **Play** at the top.
 
-Play only runs widgets whose prompt changed. A changed widget shows **Content is outdated**, so the two cover letters are not written again.
+Play only runs widgets whose prompt changed. A changed widget shows **Content is outdated**, so the two cover letters are not written again. If you leave the canvas and come back, the results are empty and the next Play runs every widget again, cover letters included. That is expected.
 
 *If you lose a widget:* the panel's top drop-down (**Select Flow, widget or variable**) lists every widget, so you can switch from Prompt A to Prompt B without closing the panel.
 
@@ -333,7 +335,7 @@ Press **Play**.
 
 Edit **Prompt A**: replace `food and old buildings` with `museums and walking`, and press **Play**.
 
-*What you should see:* both widgets run again, A first and then B, because B reads A. You changed one step, and everything after it followed without you touching Prompt B. (We did not run this step; the waiting message in Step 9 shows the order PartyRock uses.)
+*What you should see:* both widgets run again, A first and then B, because B reads A. You changed one step, and everything after it followed without you touching Prompt B. (We did not run this exact change, but we saw the same thing in Round 7: when Prompt A changed, Prompt B ran again on A's new result.)
 
 > **Try it yourself: prompt chaining**
 >
@@ -345,9 +347,50 @@ Edit **Prompt A**: replace `food and old buildings` with `museums and walking`, 
 >
 > **Watch out:** each step is another request, so it costs more tokens and time (Day 1, Part 3). A mistake in step 1 travels on unless a check stops it. Keep a chain as short as the task allows.
 
-## Part G: Your Own Task
+## Part G: Self-Refine, Draft, Audit and Revise in One Prompt
 
-**Step 11. Write a one-line prompt for a real task.**
+**Step 11. Round 7: ask one prompt to check its own work.**
+
+*The technique:* self-refine asks the model, in a single prompt, to write a draft, audit the draft against a checklist, and rewrite it to fix what failed. It is the one-prompt version of the draft, review, revise chain (Day 1, Part 6).
+
+Paste this into **Prompt A** only, and press **Play**:
+
+```text
+Write a three-sentence product description of our water bottle. The facts: steel, 750 ml, keeps drinks cold for 24 hours.
+
+Then audit your draft against this checklist:
+- gives the size
+- gives the hours cold
+- makes no claim the facts above do not support
+
+Mark each point Pass or Fail, and quote the words in the draft that fail. Then write a final version that fixes every Fail and keeps everything else.
+
+Show three parts with these headings: Draft, Audit, Final.
+```
+
+Before you read our run, read your **Final** and underline every word the three facts do not support.
+
+*What you should see:* three parts. When we ran it, the **Draft** began "Crafted from durable steel, this sleek water bottle holds a generous 750 ml, making it the perfect companion..." and went on to claims nobody gave it. The **Audit** passed the size and the hours, failed the third point, and quoted five claims: "even in the hottest weather", "keeping beverages hot for 12 hours", "Built to last a lifetime", "virtually indestructible" and "perfect for any adventure". The **Final** read: "Crafted from **durable** steel, this water bottle holds 750 ml, making it a solid choice for your daily hydration needs. It keeps your drinks cold for up to 24 hours. Simple, **reliable**, and built with steel construction, it's a practical choice for everyday use."
+
+*Prompt B runs too:* Prompt B still reads Prompt A from Part F, so it runs again. When we ran it, it replied that Prompt A's result "is **not a list of places**" and asked for a real list. That is the chain at work: change step 1, and every step that reads it changes too.
+
+*Reflection:* the audit caught the loud claims, and the final version is much better than the draft. But look again. "Durable", "sleek" and "advanced insulation technology" were in the draft too, and the audit did not flag them, so "durable" survived into the final. Our own prompt helped it survive: "keeps everything else" told the model to keep whatever the audit had passed. "Reliable" is new: the rewrite added a claim while fixing the others. The same reply wrote the draft and judged it, so it checked what stood out, not every word. Self-refine is a quick first pass. For anything that matters, run the audit as a separate prompt (the Challenge), or do it yourself with the checklist.
+
+*If your result is different:* your audit may pass everything, or your final may stay clean. Either way, check the Final against the three facts yourself. That is the habit this round is for.
+
+> **Try it yourself: self-refine**
+>
+> **Makes the most sense when** you want a better first draft in one go and you can write down what "good" means as a short checklist: an email, a job advert, a status update, a slide headline.
+>
+> - `Write a reply to a customer whose delivery is late. Then audit it: apologises once; gives the new date (Thursday); promises nothing else; under 80 words. Mark Pass or Fail, then write a final version.`
+> - `Write a status update from the notes below. Then audit it: every number appears in the notes; every action has an owner; no new dates. Then write a final version.` Paste your notes under it, between `---` lines.
+> - Weaken the checklist to `check that it is good`, run it again, and compare the audits. Which one found more?
+>
+> **Watch out:** a model auditing its own reply tends to pass it. Give it a concrete checklist or a source, ask to see the audit, and read the final version yourself.
+
+## Part H: Your Own Task
+
+**Step 12. Write a one-line prompt for a real task.**
 
 Pick a small task from your own work that you might give an AI assistant this week, for example:
 
@@ -361,7 +404,7 @@ Use made-up or anonymised details. No names, customer data or internal numbers (
 
 Paste your **one-line** version into **Prompt A**: the way you would type it on a busy day.
 
-**Step 12. Improve it with the techniques the task needs.**
+**Step 13. Improve it with the techniques the task needs.**
 
 Before you write Prompt B, find the gaps in Prompt A. Use this checklist:
 
@@ -374,6 +417,7 @@ Before you write Prompt B, find the gaps in Prompt A. Use this checklist:
 | Am I pasting text someone else wrote? | Delimiters, and a name for the text |
 | Must every sentence match a source? | A self-check with quotes |
 | Does it have stages, or a result I want to check halfway? | A chain: one step per widget, joined with `@` |
+| Do I know what a good result must contain? | Self-refine with that checklist, then read the Final yourself |
 
 Write **Prompt B** with only the techniques your gaps call for, and press **Play**. Then run **Evaluate Prompt** on both.
 
@@ -387,7 +431,7 @@ Write **Prompt B** with only the techniques your gaps call for, and press **Play
 
 **Part A, Step 3:** "solid" is the grader's view of the wording. The result showed four invented contact details, so the prompt was not good enough for this job. Trust the result over the grade.
 
-**Rounds 1 to 5:**
+**Rounds 1 to 7:**
 
 | Round | Without the technique | With the technique | The gap it closed |
 |---|---|---|---|
@@ -397,21 +441,24 @@ Write **Prompt B** with only the techniques your gaps call for, and press **Play
 | 4 Delimiters | (one version only) | Summarised the email, refused the discount, added an unrequested policy line | Where the instructions end and the content begins |
 | 5 Self-check | (one version only) | 1 supported, 2 not supported and corrected | Sentences the source does not support |
 | 6 Prompt chaining | (one version only) | A two-day plan built from step 1's list | One prompt doing two jobs |
+| 7 Self-refine | The draft: at least eight unsupported words and claims | Audit quoted five; Final dropped them but kept "durable" and added "reliable" | A first draft nobody checked |
 
 **Part F (chain):** step 2 used only places from step 1's list. Its Day 2 lunch, Café Santiago, came from a note step 1 added beside the chapel, not from the list itself. The rule "only from the list" did not stop a detail that travelled inside the list's text. A check step between A and B, or a tighter step 1 ("the name and the area only, nothing else"), would catch it.
 
-**Part G:** there is no single right answer. A good Prompt B closes the gaps you found in Prompt A and adds nothing else. If your Prompt B is three times longer and the result is no better, look for the technique the task did not need.
+**Part G (self-refine):** words the three facts do not support in our Final: "durable" (left over from the draft, missed by the audit, and kept because the prompt said "keeps everything else") and "reliable" (added by the rewrite). The audit also missed "sleek" and "advanced insulation technology" in the draft; the rewrite happened to drop them. "Solid choice" and "practical" are opinions, not claims about the product; decide whether your team would allow them.
+
+**Part H:** there is no single right answer. A good Prompt B closes the gaps you found in Prompt A and adds nothing else. If your Prompt B is three times longer and the result is no better, look for the technique the task did not need.
 
 ## Challenge: Draft, Review, Revise
 
-Part F chained two steps. Day 1 Part 6 also showed a three-step chain: draft, then review against a checklist, then rewrite. Build it from your Part G task:
+Part F chained two steps, and Part G did draft, audit and revise inside one prompt. Day 1 Part 6 also showed a three-step chain: draft, then review against a checklist, then rewrite. Build it from your Part H task, and compare it with the one-prompt version from Part G:
 
 1. Add a third AI Output, **Review**. In its prompt type a checklist (for example: "gives the date; names the owner; makes no claim the notes do not support"), then type `@Prompt B` and pick it from the list, so Review reads Prompt B's result. Ask it to list each point the draft misses.
 2. Add a fourth AI Output, **Revise**, that reads both **@Prompt B** and **@Review** and rewrites the draft to fix every point in the review.
 
 We did not run this Challenge in this canvas. Lab 6 shows the same pattern with a check step, so look there if a step does not work.
 
-*What to look for:* does Revise fix only what Review found, or does it also change things that were fine? If it changes more, add "Keep everything else as it is" to its prompt.
+*What to look for:* does Revise fix only what Review found, or does it also change things that were fine? If it changes more, add "Change only what the review lists" to its prompt. Remember Part G, though: that instruction also keeps anything the review missed, so the review's checklist has to be good.
 
 ## What you can apply at work
 
@@ -426,6 +473,7 @@ BEFORE I SEND A PROMPT
 5. Pasting someone else's text?        -> put it between --- lines and say what it is
 6. Must it match a source?             -> "Quote the source for each sentence, or write Not supported"
 7. Several jobs in one prompt?         -> split into steps, and read each step's result before the next
+8. I know what "good" looks like?      -> draft, audit against my checklist, revise; then check it myself
 AFTER IT REPLIES
 - Mark every detail I did not give it. Did I want it decided for me?
 - A grader's "solid" is about the wording, not the result.
@@ -444,3 +492,4 @@ These techniques work the same way in any assistant: Copilot, ChatGPT, Claude or
 - OpenAI, [Prompt engineering guide](https://platform.openai.com/docs/guides/prompt-engineering)
 - Brown et al., *Language Models are Few-Shot Learners*, 2020 (few-shot)
 - Wei et al., *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*, 2022
+- Madaan et al., *Self-Refine: Iterative Refinement with Self-Feedback*, 2023 (self-refine)

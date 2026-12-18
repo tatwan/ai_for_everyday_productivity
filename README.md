@@ -11,6 +11,7 @@ These labs are for people in airline roles who do not code: project managers, Sc
 | [03](lab-03-count-the-tokens/) | How to count what a request sends to the model | Tiktokenizer |
 | [04](lab-04-safe-to-share/) | How to decide what is safe to put in a request | A browser or text editor, then PartyRock, Temperature Check |
 | [05](lab-05-first-flow/) | How to turn meeting notes into a reliable first draft | PartyRock, Prompting Techniques |
+| [05b](lab-05b-prompting-techniques/) | How to pick a prompting technique for an everyday task (Day 2 opener, refresher on Day 1 Part 5) | PartyRock, Context is King |
 | [06](lab-06-chain-and-check/) | How to chain requests with a check step and test the chain on a second note | PartyRock, Anatomy of a Prompt |
 | [07](lab-07-manual-knowledge-base/) | How to check an answer from a few passages against the whole policy | PartyRock, Innovation in the Insurance Sector |
 | [08](lab-08-compare-sources/) | How to compare two sources by theme with a quote in every cell | PartyRock, Primary Source Analyzer |

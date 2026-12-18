@@ -1,173 +1,202 @@
-# Lab 10: How to fix a chart that misleads with correct numbers
+# Lab 10: How to get a chart you can trust from an AI assistant
 
 ## Goal
 
-A colleague has drafted two charts for the leadership briefing: one about the survey comments by channel, one about rebooking calls by month. Every number in them is correct.
+Your manager asks: which kinds of seller cause the most complaints? You have four data files and an AI data assistant that can query them and draw charts in seconds. The chart will go in front of people who make decisions from it.
 
-You will read each chart, decide what it would make a reader believe, and rebuild it so that it answers the question the briefing asks. Then a manager asks which channel needs attention first, and you will find that two reasonable ways of reading the same numbers point to different answers.
+You will ask for the chart four times, each time with a better request, and check every chart the assistant draws before you would show it to anyone.
 
-## The lesson: what a reader compares in a chart, and how that can mislead
+## The lesson: the assistant draws the chart, you decide what it should say
 
-A chart turns numbers into lengths, heights or angles, and the reader's eye compares those shapes before it reads any label. In a bar chart, readers compare the lengths of the bars; changing where the axis starts changes how large the difference appears. So a chart can mislead while every number on it is correct, in three common ways.
+An AI assistant can query the data, pick a chart and draw it faster than you can open a spreadsheet. But every choice you leave out of the request, it makes for you: which question the chart answers, what is counted, what happens to rows that do not fit, the chart type, the order of the bars, where the axis starts, and what the title claims. A chart can be drawn correctly from correct numbers and still mislead.
 
-1. **The wrong chart for the question.** A pie shows how one whole splits into parts, and that is a legitimate question. Comparing channels with each other is a different question, and the eye compares slices badly. Bars sorted by length answer a comparison directly.
-2. **An axis that does not start at zero.** The eye reads a bar's length as its size. If the axis starts at 100, a bar for 180 looks four times as long as a bar for 120, although 180 is only 50% more.
-3. **A title that claims more than the data.** The title is the sentence most readers remember. "App users struggle most" is a conclusion about people; the data are counts of comments. A good title names what was counted, and out of what.
+A good chart request has five parts:
 
-Tools choose the chart type, the axis start and sometimes the title for you, and an AI assistant that drafts a chart does the same. Check all three every time you make or receive a chart.
+| Part | What you say | Example |
+|---|---|---|
+| **The question** | What the reader wants to know, and who the reader is | "For my manager: which categories get the most complaints for the orders they handle?" |
+| **The measure** | A count or a rate, and the base for a rate | "Complaints per 1,000 orders, not raw counts" |
+| **The data rules** | What to leave out, and that it must say how much it left out | "Leave out complaints with no category, and say how many" |
+| **The chart** | Type, order, axis and labels | "Horizontal bars, sorted, axis from zero, each bar labelled" |
+| **The proof** | The numbers behind the chart, so you can check them | "List complaints and orders for each category under the chart" |
+
+Then you **audit** the chart against your request, line by line, and **fix by naming** what is wrong: one clear instruction for each fault, not "make it better". Some faults the tool cannot fix. Then you finish the job yourself, in the report or in a spreadsheet.
 
 ## What you will do
 
-- Read two charts whose numbers are correct, and say what each one makes a reader believe
-- Turn a pie into sorted bars that start at zero, with each count's denominator
-- Reset an axis to zero
-- Write titles that name what was counted and claim no cause or trend
-- Compare channels by count and by share, and see how the answer changes
+- Ask for "a chart of the sellers" and see what the assistant does with a request that has no question
+- Ask for a chart type instead of a question, and find the number that changes the story
+- Write a five-part chart request and audit the chart it produces
+- Fix the chart by naming each fault, and decide what to do about the faults the tool cannot fix
+- Keep a chart request template and an audit checklist for work
 
 ## Before you start
 
-You need Excel or Google Sheets. File in [`resources/`](resources/): `lab-10 channel chart.xlsx`. In Google Sheets, use **File** → **Import** → **Upload** and open it as a new spreadsheet.
+You need the event open in the browser you joined with. There are no files to download: the challenge comes with its own data.
 
-The workbook has two sheets:
+This lab uses the **Marketplace Seller Health** challenge, a PartyRock **Agent**: you type requests to Whiskers on the left, and a report canvas sits on the right. The challenge has four files: seller profiles, quarterly transactions, customer complaints and review scores.
 
-- **Channel counts**: survey comments that describe an unclear next step, by channel, each response counted once (Web 4, App 7, Phone 1), with each channel's usable comments beside them (8, 28, 2). Its chart is a pie titled "App users struggle most".
-- **Rebooking calls**: calls by month (November 130, December 120, January 180). Its chart shows December and January as columns, titled "Rebooking calls soared in January".
+Agent replies vary from run to run. The steps say what we got when we ran them; your numbers should match ours, because the data is the same, but the wording, the order of steps and the charts can differ.
 
-These are the figures settled in Lab 9, and the airline's monthly rebooking call log, F6.
+⚠️ Do not press **Submit**. Submit locks the report. This lab does not need it.
 
-## Part A: Read the Two Charts Before You Change Them
+## Part A: A Request With No Question
 
-**Step 1. Read the pie on Channel counts.**
+**Step 1. Open the challenge and ask the vague way.**
 
-*What you should see:* three slices: App about 58% of the circle, Web about 33%, Phone about 8%, and the title "App users struggle most".
-
-Ask two questions about it, and write your answers before you read ours.
-
-- What question does this pie answer?
-- What does its title claim, and could a count of comments show that?
-
-Our reading: the pie answers a useful question: where did the twelve unclear comments come from? The title makes a different claim, about which users struggled most. To investigate that claim, you also need the total number of comments received through each channel: the app has the most comments of any kind, 28 of 38. And for comparing channels with each other, bars are easier to read than slices.
-
-**Step 2. Read the column chart on Rebooking calls.**
-
-*What you should see:* two columns, December and January, and a value axis that starts at **100**. The January column looks about four times as tall as December's.
-
-Read the axis. From 100, December's column is 20 units tall and January's is 80. The real numbers are 120 and 180: January is 50% higher, not four times. The truncated axis makes the word "soared" seem justified.
-
-*Reflection:* every number in both charts is correct. The pie answers the wrong question, and the column chart shows the right comparison on the wrong scale. Both titles say more than the data.
-
-## Part B: Turn the Pie Into Sorted Bars From Zero
-
-**Step 3. Sort the counts.**
-
-Select the three channel rows (A2 to C4) and sort them by column B, **Unclear next step comments**, largest first (Excel: **Data** → **Sort**; Google Sheets: **Data** → **Sort range**).
-
-*What you should see:* App 7, Web 4, Phone 1. The pie updates to the new order.
-
-**Step 4. Change the pie to a bar chart.**
-
-Select the chart. In Excel, **Chart Design** → **Change Chart Type** → **Bar** → **Clustered Bar**. In Google Sheets, double-click the chart, and in the **Chart editor**, **Setup** → **Chart type** → **Bar chart**.
-
-*What you should see:* three horizontal bars that start at zero. In Excel the first row is drawn at the bottom, so the longest bar starts at the bottom: format the vertical axis and tick **Categories in reverse order**. In Google Sheets the bars keep the order of the rows.
-
-**Step 5. Label each bar with its count and its base.**
-
-Turn on data labels (Excel: the **+** beside the chart → **Data Labels**; Google Sheets: **Customize** → **Series** → **Data labels**). Then add each base: the easiest way is to change the names in column A to `App (of 28)`, `Web (of 8)` and `Phone (of 2)`, and the axis labels update.
-
-*What you should see:* bars labelled 7, 4 and 1, with each base on the axis.
-
-**Step 6. Write a title that names what was counted.**
-
-Click the chart title once and type a new one in place of "App users struggle most", such as:
+On the event page, press **Start challenge** on **Marketplace Seller Health**. Wait for "Loading challenge data..." to finish. Type this in the **Ask Whiskers** box at the bottom and press Enter:
 
 ```text
-Comments describing an unclear next step, by channel: 12 of 38 usable survey comments
+Make a chart of the sellers.
 ```
 
-*Reflection:* the new title says what was counted and out of what. It makes no claim about why, or about users. Compare it with the old title: "struggle most" was a conclusion, and the app's 7 comes from the channel with the most comments overall.
+*What you should see:* when we ran it, the assistant did **not** draw a chart. It set up a report on the right, one section per challenge task, and asked a question back: "the sellers" could mean sellers "by category, by country, by verification level, by join date over time, by number of listings... What angle are you curious about first?"
 
-## Part C: Start the Value Axis at Zero
+![The assistant asks for an angle](resources/01-vague-request.jpg)
 
-**Step 7. Reset the axis on Rebooking calls.**
+*Reflection:* the assistant could not draw a useful chart without a question, so it asked for one. Many tools will not ask. They pick an angle for you and draw it, and the chart looks just as finished as one that answers your real question. What question did your manager actually ask?
 
-Select the value axis. In Excel, **Format Axis** → **Axis Options** → **Bounds**, and type `0` in **Minimum**. Type the value rather than pressing **Reset**: Reset hands the choice back to Excel, which may pick a non-zero start again. In Google Sheets, **Customize** → **Vertical axis** → **Min**, and type `0`.
+*If your result is different:* the assistant may draw a chart straight away. If so, ask yourself which question that chart answers, and whether it is your manager's.
 
-*What you should see:* the December column at 120 and the January column at 180. January now looks one and a half times as tall, which is what 50% higher means.
+## Part B: A Chart Type Instead of a Question
 
-**Step 8. Retitle the chart.**
+**Step 2. Ask for a pie chart.**
 
 ```text
-Rebooking calls: 120 in December, 180 in January
+Make a pie chart of the number of complaints by seller category.
 ```
 
-*Reflection:* bar lengths only carry a ratio when the axis starts at zero. Many tools choose the axis start for you, so check it every time you make or receive a chart. Two months give one comparison, December to January, not a trend; the title states both numbers and no direction.
+*What you should see:* when we ran it, the assistant explained that it had to link complaints to sellers through the transactions file, then produced a chart, **Number of complaints by seller category**. It added straight away: "814 complaints came back with no category at all, which is more than all the named categories combined."
 
-## Part D: Decide Which Channel Needs Attention First
+Click the chart to open it. In our run it showed **"Error loading chart"**. If yours does too, ask:
 
-A manager asks: which channel needs attention first?
+```text
+The chart shows "Error loading chart". Show the same counts as a table.
+```
 
-**Step 9. Start with the counts.**
+![The counts as a table, with the blank category at the top](resources/02-table-null-bucket.jpg)
 
-Go back to **Channel counts**. Using the number of unclear comments alone, which channel would you choose? Write it down.
+*What you should see:* a table with a **blank category of 814 complaints** at the top, then Automotive 62, Home & Garden 57, Books 54, Fashion 48, Beauty 46, Electronics 44, Sports 39 and Toys 36.
 
-**Step 10. Add each channel's share.**
+*Reflection:* before you look at any slice, look at the biggest number. 814 complaints have no category, and only 386 have one. A pie of the categories would have hidden that more than two thirds of the complaints are missing from it. And a raw count makes big categories look worse just for being big: Automotive has the most complaints, but does it also have the most orders? You asked for a chart type. You needed a question, a fair measure and a rule for the missing rows.
 
-In **D1**, type `Share of unclear comments`. In **D2**, enter `=B2/C2`. Copy the formula down to **D4** (select D2, then drag the small square at its bottom-right corner down to D4). Format the three results as percentages (Excel: **Home** → **%**; Google Sheets: **Format** → **Number** → **Percent**).
+## Part C: A Five-Part Request
 
-*What you should see:*
+**Step 3. Ask the question, with a measure, data rules, a chart and proof.**
 
-| Channel | Unclear comments | Usable comments | Share within channel |
+```text
+Question for my manager: which seller categories get the most complaints for the number of orders they handle?
+
+Leave out complaints with no matching category, and say how many you left out. Use complaints per 1,000 orders, not raw counts, so big categories do not look worse just for being big. Show a horizontal bar chart, sorted from highest to lowest, with the axis starting at zero and each bar labelled with its value. Give it a title that states the finding in one sentence. Under the chart, list the numbers you used for each category (complaints and orders), so I can check them.
+```
+
+*What you should see:* when we ran it, the assistant counted the complaints it left out (814), drew a bar chart, and listed the numbers behind it:
+
+| Category | Orders | Complaints | Per 1,000 orders |
 |---|---:|---:|---:|
-| App | 7 | 28 | 25% |
-| Web | 4 | 8 | 50% |
-| Phone | 1 | 2 | 50% |
+| Home & Garden | 626 | 57 | 91.1 |
+| Electronics | 521 | 44 | 84.5 |
+| Books | 647 | 54 | 83.5 |
+| Automotive | 815 | 62 | 76.1 |
+| Fashion | 642 | 48 | 74.8 |
+| Sports | 527 | 39 | 74.0 |
+| Toys | 524 | 36 | 68.7 |
+| Beauty | 698 | 46 | 65.9 |
 
-**Step 11. Decide again.**
+It did not write the title. It asked you to: "this is the kind of claim your manager will scrutinize, so it should be your read of the data, not mine."
 
-Using the shares, would you make the same recommendation? What makes you cautious about the phone result? Write both answers down.
+**Step 4. Audit the chart before you read ours.**
 
-*Our reading:* the app accounts for the largest number of comments describing confusion. Web and phone have the highest proportions among the comments received.
+Open the chart. Check it against your request, one line at a time, and write down every fault:
 
-The phone result comes from just two comments, and one describes an unclear next step. What would happen if we received one more comment? If that person also described an unclear next step, the share would rise from 50% to about 67% (2 of 3). If they knew what to do, it would fall to about 33% (1 of 3). A single additional response makes a considerable difference, which is why you show the number of responses alongside the percentage: "1 of 2", not "50%" alone.
+1. Does it answer the question you asked?
+2. Is the measure the one you asked for (a rate, with its base)?
+3. Does the chart say what was left out, and how much?
+4. Are the bars sorted?
+5. Does the axis start at zero?
+6. Is every bar labelled?
+7. Does the title state the finding?
+8. Pick one row and check its rate yourself: complaints ÷ orders × 1,000.
 
-We would investigate the app and web results further. Before deciding where to make a change, we would want to know how many passengers used each channel and how representative these survey responses are: these are comments from people who chose to answer, not a measure of all passengers.
+![The first bar chart](resources/03-first-bar-chart-unsorted.jpg)
 
-*Reflection:* both questions are legitimate. The app has the highest count, while web and phone have the highest proportions. A chart of counts and a chart of shares can both be correct and point to different decisions. Say which question your chart answers.
+*Our audit:* the rates are right (57 ÷ 626 × 1,000 = 91.1), the axis starts at zero and every bar is labelled. But:
 
+- **The bars are in alphabetical order**, Automotive at the top and Toys at the bottom, although the assistant said it had sorted them "highest to lowest".
+- **Nothing on the chart says that 814 of the complaints were left out.** It said so in the chat, not on the chart.
+- **The title is a label, not a finding:** "Home & Garden has the highest complaint rate per 1,000 orders among seller categories" says who is first, but not by how much.
 
+*Reflection:* the rate changed the story. Automotive has the most complaints (62) but the most orders too (815), so it is fourth by rate. Home & Garden is first. And the assistant's description of its own chart ("sorted highest to lowest") was not what it drew. Check the chart, not the sentence about the chart.
+
+## Part D: Fix It by Naming the Faults
+
+**Step 5. Ask for each fix, and keep the rest.**
+
+```text
+I checked the chart against my request. Two things to fix, and keep everything else the same:
+1. The bars are in alphabetical order, not sorted. Sort them from the highest rate at the top to the lowest at the bottom.
+2. The chart hides that most complaints were left out. Add a subtitle or note: how many complaints the chart uses, out of how many in total.
+Use this title: Home & Garden gets the most complaints per order: 91 per 1,000, against 66 for Beauty.
+```
+
+*What you should see:* when we ran it, the assistant first counted the total: **1,200 complaints, 386 matched to a category, 814 left out**. It redrew the chart with the title and the note as its caption: "Based on 386 of 1,200 total complaints that matched a seller category (814 excluded for no match)." But **the bars were still alphabetical.** It said so itself: "If the tool isn't respecting the sort order directly, that's a rendering constraint I can't fully override from here." It also said it cannot place a note inside the chart, only in the caption or in the report.
+
+![The revised chart, with the title and note as its caption](resources/05-revised-chart-caption.jpg)
+
+*Reflection:* naming each fault worked for two of the three: the title and the note are now there, with numbers you can check (386 + 814 = 1,200). The sort did not. Some faults are limits of the tool, not of your prompt, and asking a fourth time will not fix them. That is the point to stop prompting and finish the job yourself: put the note in the report beside the chart, or take the numbers into Excel or Google Sheets and draw the sorted chart there. The assistant did the slow part, the query and the arithmetic. You did the part it cannot be trusted with: deciding what the chart claims, and checking that it shows it.
+
+*Bigger reflection:* look at the note again. The chart rests on 386 of 1,200 complaints, less than a third. Before anyone acts on the ranking, someone should ask why 814 complaints have no category. That may be the real finding for your manager.
 
 ## Compare your answer
 
-| Chart | What a correct result has |
-|---|---|
-| Channel counts | Horizontal bars from zero, App 7, Web 4, Phone 1 in that order, each with its count and base; a title that names what was counted and gives 12 of 38 |
-| Rebooking calls | Columns from zero at 120 and 180; a title with both numbers; no "soared" |
-| Which channel first | By count: App (7). By share: Web and Phone (50%), with Phone resting on 2 comments (one more comment moves it to about 67% or 33%). Neither settles where to act without channel usage and response rates |
+**Step 1:** a request with no question gets either a question back (our run) or a chart that answers a question you did not ask.
 
-Your title words may differ. Check that your title names what was counted and that it claims no cause.
+**Step 2:** the number that changes the story is the blank category: 814 of 1,200 complaints. A pie of the named categories would show only 386 of them.
+
+**Step 4, the faults in our first chart:** alphabetical bars despite the request; no sign on the chart of the 814 left out; a title that names the leader without the size of the gap. What was right: the rates, an axis from zero, a label on every bar.
+
+**Step 5:** fixed by naming: the title and the note. Not fixed: the sort order, a limit the assistant stated itself.
+
+**The ranking:** by count, Automotive is first (62 complaints). By rate, Home & Garden is first (91.1 per 1,000 orders) and Automotive is fourth (76.1). Beauty is last by rate (65.9).
 
 ## Challenge
 
-1. On **Rebooking calls**, add November to the chart: extend its data range to rows 2 to 4 (Excel: **Select Data**; Google Sheets: **Setup** → **Data range**). With three months, the calls fall from 130 to 120 and then rise to 180. Does "calls are rising" hold? Expect no: two months support a comparison, and three months that fall then rise do not make a trend.
-2. Chart the shares from Part D as bars from zero, with each channel's n in its label (`Phone (n = 2)`). Give it a title that says it shows shares within each channel. Expect the app's bar to be the shortest, the opposite of the count chart.
+1. Ask the assistant to add the chart and its note to the report on the right, under the section that fits best. Does it agree with your choice of section? (In our run it questioned an earlier choice: it said a data-quality table did not belong under "Defining a Healthy Seller".)
+2. Ask a question of your own about the sellers, written with the five parts, and audit the chart it draws with the eight checks from Step 4.
+3. Ask: "Why might 814 complaints have no matching category? List what you would check in the data." Then decide which of its ideas you could check yourself.
+
+We did not run the Challenge.
 
 ## What you can apply at work
 
-A chart review checklist, for any chart you make or receive:
+The same request and checks work with Copilot in Excel, ChatGPT, Claude, Gemini or any assistant that draws charts.
 
 ```text
-[ ] Which question does this chart answer? Is it the question being asked?
-[ ] Does the value axis start at zero (for bars and columns)?
-[ ] Does each count show its base (n)?
-[ ] Would a share tell a different story from the count?
-[ ] Does the title claim more than the data support (a cause, a trend, people instead of comments)?
+CHART REQUEST
+Question:   For [reader]: [what they want to know]?
+Measure:    [count / rate per ___ / share of ___], because [why]
+Data rules: Leave out [what]. Say how many you left out, out of how many in total.
+Chart:      [type], sorted [how], axis from zero, label each bar with its value.
+Title:      A sentence that states the finding, with its numbers.
+Proof:      Under the chart, list the numbers behind each bar.
+
+CHART AUDIT (before anyone else sees it)
+1. Does it answer my question?
+2. Is the measure fair (a rate where sizes differ)?
+3. Does the chart say what was left out, and how much?
+4. Sorted? Axis from zero? Every bar labelled?
+5. Does the title state the finding, with numbers?
+6. Have I recomputed one value myself?
+7. Did it do what it said it did? Check the chart, not the sentence about it.
+8. What the tool cannot fix, I finish myself.
 ```
 
 ## Finish the lab
 
-Save the workbook under a new name (Excel: **File** → **Save As**; Google Sheets: **File** → **Make a copy**), so the fixed charts sit beside the originals. Lab 11 uses a channel chart fixed the same way as yours.
+**Do not press Submit.** Leave the report as it is. To go back to the list of challenges, press the **Event** icon in the left panel.
 
 ## Resources
 
-- [Microsoft: Change the scale of the vertical (value) axis in a chart](https://support.microsoft.com/en-US/Office/change-the-scale-of-the-vertical-value-axis-in-a-chart)
-- [Google: Add and edit a chart or graph](https://support.google.com/docs/answer/63824)
+- Day 2 deck, Part 11 (choosing a chart for the question) and Part 10 (count against share, and the denominator)
+- Knaflic, *Storytelling with Data*, 2015: one point per chart, and a title that states it
+- Wilke, *Fundamentals of Data Visualization*, 2019: bars start at zero; order categories by value

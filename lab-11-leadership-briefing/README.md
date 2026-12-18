@@ -30,7 +30,7 @@ So the method is: give the model only the checked claims, ask it to carry each c
 You need the PartyRock event open in the browser you joined with (Lab 1, Part A), and PowerPoint or Google Slides for Part E. Files in [`resources/`](resources/):
 
 - `checked claims.md` and `.docx`: five claims, C-1 to C-5, each with its evidence and its limit, and the team's recommendation
-- `channel counts chart.png`: the channel chart, already fixed as in Lab 10
+- `channel counts chart.png`: the channel chart, already fixed (sorted bars from zero, each labelled)
 
 A **limit** is what a claim does not show; it stays on the slide, not in the notes.
 

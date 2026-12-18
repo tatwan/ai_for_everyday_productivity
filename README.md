@@ -16,7 +16,7 @@ These labs are for people in airline roles who do not code: project managers, Sc
 | [07](lab-07-manual-knowledge-base/) | How to check an answer from a few passages against the whole policy | PartyRock, Innovation in the Insurance Sector |
 | [08](lab-08-compare-sources/) | How to compare two sources by theme with a quote in every cell | PartyRock, Primary Source Analyzer |
 | [09](lab-09-ask-the-agent/) | How to check a figure from PartyRock's Agent against the rows | PartyRock Agent, Holiday Satisfaction Deep Dive; a spreadsheet |
-| [10](lab-10-fix-the-chart/) | How to fix a chart that misleads with correct numbers | Excel or Google Sheets |
+| [10](lab-10-fix-the-chart/) | How to get a chart you can trust from an AI assistant | PartyRock Agent, Marketplace Seller Health |
 | [11](lab-11-leadership-briefing/) | How to turn checked claims into headlines for two readers | PartyRock, Pitch Architect; PowerPoint or Google Slides |
 
 ## Before you start
